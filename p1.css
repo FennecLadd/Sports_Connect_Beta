@@ -1,0 +1,83 @@
+/* SportsConnect – Team Creation Page Styles */
+@import url('shared.css');
+
+/* ── Page-specific layout ── */
+.mainbox {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d3a5e 100%);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: white;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.header-actions { display: flex; gap: 12px; align-items: center; }
+.header-user { color: rgba(255,255,255,0.75); font-size: 0.88rem; font-weight: 600; }
+
+.nav-btn {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.12);
+  transition: background 0.2s;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.22); color: white; }
+
+.page-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Re-use card styles from shared for the container sections */
+.container {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.form-hero {
+  text-align: center;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.form-hero h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+.form-hero p  { color: var(--muted); font-size: 0.9rem; }
+
+/* Brand-colour submit button */
+#createTeamBtn {
+  width: 100%;
+  margin-top: 8px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+  box-shadow: 0 3px 10px rgba(255,107,53,0.3);
+}
+#createTeamBtn:hover { box-shadow: 0 6px 20px rgba(255,107,53,0.45); }
+
+@media (max-width: 600px) {
+  header { flex-direction: column; gap: 10px; padding: 14px 20px; }
+  .page-content { padding: 16px; }
+  .container { padding: 1.25rem; }
+}

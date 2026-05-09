@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SportsConnect – Create your sports team and find players.">
+  <title>SportsConnect – Create Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="p1.css">
+</head>
+<body>
+  <div class="mainbox">
+    <header>
+      <div class="topbar">
+        <a href="homepage.html" class="brand">⚡ SportsConnect</a>
+      </div>
+      <div class="header-actions">
+        <span id="headerUser" class="header-user"></span>
+        <a href="homepage.html" class="nav-btn">← Home</a>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <!-- Create Team Form -->
+      <div class="container" id="createTeamCard">
+        <div class="form-hero">
+          <h2>🏟️ Create Your Team</h2>
+          <p>Post your requirements and let players find you</p>
+        </div>
+
+        <form id="teamForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="teamSport">Choose Sport</label>
+              <select id="teamSport" name="sport" required>
+                <option value="" disabled selected>Select a sport</option>
+                <option value="Football">Football</option>
+                <option value="Cricket">Cricket</option>
+                <option value="Basketball">Basketball</option>
+                <option value="Badminton">Badminton</option>
+                <option value="Tennis">Tennis</option>
+                <option value="Volleyball">Volleyball</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="teamPlayersNeeded">Players Needed</label>
+              <select id="teamPlayersNeeded" name="playersNeeded" required>
+                <option value="" disabled selected>Select number</option>
+                <option value="1">1 Player</option>
+                <option value="2">2 Players</option>
+                <option value="3">3 Players</option>
+                <option value="4">4 Players</option>
+                <option value="5">5 Players</option>
+                <option value="6">6 Players</option>
+                <option value="7">7 Players</option>
+                <option value="8">8 Players</option>
+                <option value="9">9 Players</option>
+                <option value="10">10 Players</option>
+                <option value="11">11 Players</option>
+                <option value="12">12 Players</option>
+                <option value="15">15 Players</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="teamPlayground">Playground / Location</label>
+            <input type="text" id="teamPlayground" name="playground"
+              placeholder="e.g. City Park Ground, Sector 5" required>
+          </div>
+
+          <div class="form-group">
+            <label for="teamSlot">Choose Time Slot</label>
+            <select id="teamSlot" name="slot" required>
+              <option value="" disabled selected>Select a time slot</option>
+              <option value="Morning 6:00 AM - 7:00 AM">Morning 6:00 AM - 7:00 AM</option>
+              <option value="Morning 7:00 AM - 8:00 AM">Morning 7:00 AM - 8:00 AM</option>
+              <option value="Morning 8:00 AM - 9:00 AM">Morning 8:00 AM - 9:00 AM</option>
+              <option value="Morning 9:00 AM - 10:00 AM">Morning 9:00 AM - 10:00 AM</option>
+              <option value="Evening 4:00 PM - 5:00 PM">Evening 4:00 PM - 5:00 PM</option>
+              <option value="Evening 5:00 PM - 6:00 PM">Evening 5:00 PM - 6:00 PM</option>
+              <option value="Evening 6:00 PM - 7:00 PM">Evening 6:00 PM - 7:00 PM</option>
+              <option value="Evening 7:00 PM - 8:00 PM">Evening 7:00 PM - 8:00 PM</option>
+              <option value="Evening 8:00 PM - 9:00 PM">Evening 8:00 PM - 9:00 PM</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="teamNotes">Additional Info (Optional)</label>
+            <textarea id="teamNotes" name="notes" rows="3"
+              placeholder="e.g. Friendly match, bring your own kit, beginners welcome"></textarea>
+          </div>
+
+          <div id="teamFormError" class="form-error" style="display:none;"></div>
+          <button type="submit" id="createTeamBtn" class="btn">Create Team</button>
+        </form>
+      </div>
+
+      <!-- Open Teams (to join) -->
+      <div class="container" id="openTeamsCard">
+        <div class="card-header-row">
+          <h2>🔍 Open Teams to Join</h2>
+          <button class="btn btn--sm btn--outline" onclick="loadOpenTeams()">↻ Refresh</button>
+        </div>
+        <div id="openTeamsTable">
+          <div class="loading-spinner">Loading…</div>
+        </div>
+      </div>
+
+      <!-- My Teams -->
+      <div class="container" id="myTeamsCard">
+        <div class="card-header-row">
+          <h2>📋 My Team Posts</h2>
+        </div>
+        <div id="myTeamsTable">
+          <div class="loading-spinner">Loading…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="page1.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SportsConnect – Find players, book venues, and create sports teams near you.">
+  <title>SportsConnect – Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="homest.css">
+</head>
+<body>
+  <div class="mainbox">
+    <!-- Header -->
+    <header>
+      <div class="nm">
+        <span class="logo-icon">⚡</span> SportsConnect
+      </div>
+      <nav class="header-nav">
+        <a href="user.html" id="userLoginLink" class="nav-link">Login / Sign Up</a>
+        <a href="admin.html" class="nav-link nav-link--admin">Admin</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <div class="intro">
+      <div class="intro-badge">🏆 Sports Platform</div>
+      <h1>Play More.<br>Connect Better.</h1>
+      <p>Find players, book venues, and build your sports community — all in one place.</p>
+      <div class="hero-buttons">
+        <button class="hero-btn hero-btn--primary" onclick="location.href='page1.html'">
+          🏟️ Create Team
+        </button>
+        <button class="hero-btn hero-btn--secondary" onclick="location.href='user.html'">
+          📋 Book Venue
+        </button>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards-container">
+      <div class="card" id="card-find-players">
+        <img src="backgrounds/Background 23.png" alt="Find Players" class="card-img">
+        <div class="card-content">
+          <span class="card-tag">Team Building</span>
+          <h3 class="card-title">Find Players</h3>
+          <p class="card-description">Post your sport, location, time slot, and how many players you need. Get matched instantly.</p>
+          <button class="card-button" onclick="location.href='page1.html'">Create Team →</button>
+        </div>
+      </div>
+
+      <div class="card" id="card-book-venue">
+        <img src="backgrounds/Background 6.png" alt="Book Venue" class="card-img">
+        <div class="card-content">
+          <span class="card-tag">Venue Booking</span>
+          <h3 class="card-title">Book a Venue</h3>
+          <p class="card-description">Reserve your favourite sports venue for any sport, date and time slot — no phone calls needed.</p>
+          <button class="card-button" onclick="location.href='user.html'">Book Now →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features strip -->
+    <div class="features-strip">
+      <div class="feature-item">
+        <span class="feature-icon">⚡</span>
+        <span>Instant Booking</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🔒</span>
+        <span>No Double-Booking</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">📱</span>
+        <span>Mobile Friendly</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🌐</span>
+        <span>Real-time DB</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      © 2025 SportsConnect. All rights reserved.
+      <span class="footer-sep">|</span>
+      <a href="admin.html" class="footer-link">Admin Console</a>
+    </footer>
+  </div>
+
+  <script>
+    // Show username in nav if logged in
+    const s = JSON.parse(localStorage.getItem('sc_session') || 'null');
+    if (s) {
+      const link = document.getElementById('userLoginLink');
+      link.textContent = '👤 ' + s.username;
+      link.href = s.role === 'admin' ? 'admin.html' : 'user.html';
+    }
+  </script>
+</body>
+</html>

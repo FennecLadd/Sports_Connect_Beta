@@ -1,0 +1,123 @@
+/* SportsConnect – Team Confirmation Page */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brand:      #ff6b35;
+  --accent:     #3a86ff;
+  --success:    #2ecc71;
+  --danger:     #e74c3c;
+  --danger-dark:#c0392b;
+  --bg:         #f0f4ff;
+  --text:       #1a1a2e;
+  --muted:      #6b7280;
+  --border:     #e5e7eb;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #3a86ff 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.confirmation-container {
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.confirm-icon { font-size: 3.5rem; margin-bottom: 12px; }
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #15803d;
+  margin-bottom: 6px;
+}
+
+.confirm-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.booking-details {
+  background: #f8faff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.75rem;
+  text-align: left;
+}
+
+.booking-details h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.75rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.detail-row:last-child { border-bottom: none; }
+
+.detail-label {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.82rem;
+  min-width: 110px;
+}
+.detail-value { color: var(--text); font-weight: 600; text-align: right; }
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.2s;
+}
+
+.cancel-btn {
+  background: var(--danger);
+  color: white;
+}
+.cancel-btn:hover { background: var(--danger-dark); transform: translateY(-2px); }
+
+.new-booking-btn {
+  background: linear-gradient(135deg, var(--brand) 0%, #e85520 100%);
+  color: white;
+}
+.new-booking-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(255,107,53,0.4); }
+
+.home-btn {
+  background: linear-gradient(135deg, var(--accent) 0%, #1a65d6 100%);
+  color: white;
+}
+.home-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(58,134,255,0.4); }

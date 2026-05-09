@@ -1,0 +1,5 @@
+/* SportsConnect – User Page Styles */
+@import url('shared.css');
+
+/* User-specific overrides */
+#userPage .navbar { background: linear-gradient(135deg, #1565c0 0%, #1976d2 100%); }

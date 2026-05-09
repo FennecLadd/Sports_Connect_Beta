@@ -1,0 +1,6 @@
+/* SportsConnect – Admin Page Styles */
+@import url('shared.css');
+
+/* Admin-specific overrides */
+#adminPage .navbar { background: linear-gradient(135deg, #4a148c 0%, #7b1fa2 100%); }
+#adminPage .stat-card { border-top-color: var(--admin-clr); }

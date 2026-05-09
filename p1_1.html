@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportsConnect – Team Confirmed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="p1_1style.css">
+</head>
+<body>
+  <div class="confirmation-container">
+    <div class="confirm-icon">✅</div>
+    <h2>Team Created!</h2>
+    <p class="confirm-sub">Your team post is now live. Players can find and join you.</p>
+
+    <div class="booking-details">
+      <h3>Team Details</h3>
+      <div class="detail-row">
+        <span class="detail-label">Posted By</span>
+        <span class="detail-value" id="conf-user">–</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Sport</span>
+        <span class="detail-value" id="conf-sport">–</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Location</span>
+        <span class="detail-value" id="conf-playground">–</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Players Needed</span>
+        <span class="detail-value" id="conf-players">–</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Time Slot</span>
+        <span class="detail-value" id="conf-slot">–</span>
+      </div>
+      <div class="detail-row" id="conf-notes-row">
+        <span class="detail-label">Notes</span>
+        <span class="detail-value" id="conf-notes">–</span>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="cancel-btn" onclick="cancelTeam()">Cancel Team</button>
+      <button class="new-booking-btn" onclick="location.href='page1.html'">Create Another</button>
+      <button class="home-btn" onclick="location.href='homepage.html'">Home</button>
+    </div>
+  </div>
+
+  <script>
+    // Read URL params passed from page1.html
+    const params = new URLSearchParams(location.search);
+    const set = (id, val) => { document.getElementById(id).textContent = val || '–'; };
+
+    set('conf-user',       params.get('username'));
+    set('conf-sport',      params.get('sport'));
+    set('conf-playground', params.get('playground'));
+    set('conf-players',    params.get('playersNeeded') + ' player(s)');
+    set('conf-slot',       params.get('slot'));
+
+    const notes = params.get('notes');
+    if (notes) {
+      set('conf-notes', notes);
+    } else {
+      document.getElementById('conf-notes-row').style.display = 'none';
+    }
+
+    function cancelTeam() {
+      if (confirm('Are you sure you want to cancel this team post?')) {
+        location.href = 'page1.html';
+      }
+    }
+  </script>
+</body>
+</html>

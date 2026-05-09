@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SportsConnect – Admin Console for managing venue bookings.">
+  <title>SportsConnect – Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .row-past td { opacity: 0.55; }
+    .tag-past {
+      display: inline-block;
+      background: #fee2e2; color: #dc2626;
+      font-size: 0.7rem; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px; margin-left: 4px;
+    }
+    .row-num { color: #9ca3af; font-size: 0.82rem; font-weight: 600; }
+    .notes-cell { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; color: #6b7280; }
+    .bookings-footer { text-align: right; padding: 10px 4px 0; font-size: 0.82rem; color: #9ca3af; }
+    #statUsers .stat-value { color: #059669; }
+    #statUsers { border-top-color: #059669; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ LOGIN PAGE ═══ -->
+  <div id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="login-header">
+        <span class="login-logo">🛡️</span>
+        <h2>Admin Console</h2>
+        <p>Sports Venue Booking System</p>
+      </div>
+      <form id="adminLoginForm" novalidate>
+        <div class="form-group">
+          <label for="adminUsername">Admin Username</label>
+          <input type="text" id="adminUsername" placeholder="Enter admin username"
+                 required autocomplete="username" spellcheck="false">
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter password"
+                 required autocomplete="current-password">
+        </div>
+        <div id="adminLoginError" class="form-error" style="display:none;"></div>
+        <button type="submit" id="loginButton" class="btn btn--full">Login as Admin</button>
+        <p class="hint">Default admin: <strong>admin</strong> / <strong>admin123</strong></p>
+      </form>
+      <a href="homepage.html" class="back-home">← Back to Home</a>
+    </div>
+  </div>
+
+  <!-- ═══ ADMIN DASHBOARD ═══ -->
+  <div id="adminPage" class="page" style="display:none;">
+    <div class="navbar">
+      <h1>🛡️ Admin Console</h1>
+      <div class="nav-right">
+        <span id="adminWelcome" class="welcome-text"></span>
+        <a href="homepage.html" class="nav-link-plain">Home</a>
+        <div id="logoutTabAdmin" class="nav-tab">Logout</div>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <!-- Stats Grid — 5 cards -->
+      <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+        <div class="stat-card">
+          <div class="stat-value" id="totalBookings">–</div>
+          <div class="stat-label">Total Bookings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="todayBookings">–</div>
+          <div class="stat-label">Today's Bookings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="upcomingBookings">–</div>
+          <div class="stat-label">Upcoming</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value stat-value--sm" id="mostPopularVenue">–</div>
+          <div class="stat-label">Most Popular Venue</div>
+        </div>
+        <div class="stat-card" id="statUsers">
+          <div class="stat-value" id="totalUsers">–</div>
+          <div class="stat-label">Registered Users</div>
+        </div>
+      </div>
+
+      <!-- All Bookings -->
+      <div class="card">
+        <div class="card-header-row">
+          <h2>📋 All Bookings</h2>
+          <div class="admin-controls">
+            <button id="exportJSON"    class="btn btn--success btn--sm">⬇ Export JSON</button>
+            <button id="clearDatabase" class="btn btn--danger  btn--sm">🗑 Clear All</button>
+            <button class="btn btn--sm btn--outline" onclick="loadAdminBookings()">↻ Refresh</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <div class="form-group">
+            <label for="filterVenue">Venue</label>
+            <select id="filterVenue">
+              <option value="">All Venues</option>
+              <option value="City Stadium">City Stadium</option>
+              <option value="Community Center">Community Center</option>
+              <option value="Sports Complex">Sports Complex</option>
+              <option value="University Grounds">University Grounds</option>
+              <option value="Beach Courts">Beach Courts</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filterSport">Sport</label>
+            <select id="filterSport">
+              <option value="">All Sports</option>
+              <option value="Basketball">Basketball</option>
+              <option value="Football">Football</option>
+              <option value="Cricket">Cricket</option>
+              <option value="Tennis">Tennis</option>
+              <option value="Swimming">Swimming</option>
+              <option value="Volleyball">Volleyball</option>
+              <option value="Badminton">Badminton</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filterDate">Date</label>
+            <input type="date" id="filterDate">
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;">
+            <button id="clearFilters" class="btn btn--sm btn--outline" style="width:100%;">✕ Clear</button>
+          </div>
+        </div>
+
+        <div id="adminBookingsTable">
+          <div class="loading-spinner">Loading bookings…</div>
+        </div>
+      </div>
+
+      <!-- Team Requests -->
+      <div class="card">
+        <div class="card-header-row">
+          <h2>🏟️ Team Requests</h2>
+          <button class="btn btn--sm btn--outline" onclick="loadAdminTeams()">↻ Refresh</button>
+        </div>
+        <div id="adminTeamsTable">
+          <div class="loading-spinner">Loading teams…</div>
+        </div>
+      </div>
+
+      <!-- Registered Users -->
+      <div class="card">
+        <div class="card-header-row">
+          <h2>👥 Registered Users</h2>
+          <button class="btn btn--sm btn--outline" onclick="loadAdminUsers()">↻ Refresh</button>
+        </div>
+        <div id="adminUsersTable">
+          <div class="loading-spinner">Loading users…</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
